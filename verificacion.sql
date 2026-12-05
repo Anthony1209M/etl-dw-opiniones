@@ -35,3 +35,34 @@ SELECT TOP 10 * FROM Dim_Fecha ORDER BY Fecha;
 SELECT * FROM Dim_Fuente;
 SELECT * FROM Dim_Sentimiento;
 GO
+
+-- 5. Hechos por tabla de origen
+SELECT TipoRegistroOrigen, COUNT(*) AS Registros
+FROM Fact_Opiniones
+GROUP BY TipoRegistroOrigen;
+
+-- 6. Hechos por fuente
+SELECT fu.NombreFuente, fu.TipoFuente, COUNT(*) AS Registros
+FROM Fact_Opiniones f
+JOIN Dim_Fuente fu ON fu.IdFuente = f.IdFuente
+GROUP BY fu.NombreFuente, fu.TipoFuente
+ORDER BY Registros DESC;
+
+-- 7. Duplicados (debe devolver 0 filas)
+SELECT TipoRegistroOrigen, IdRegistroOrigen, COUNT(*) AS Veces
+FROM Fact_Opiniones
+GROUP BY TipoRegistroOrigen, IdRegistroOrigen
+HAVING COUNT(*) > 1;
+
+-- 8. Contenido con los nombres de las dimensiones
+SELECT TOP 10 f.IdFactOpinion, c.Nombre AS Cliente, p.Nombre AS Producto,
+       d.Fecha, fu.NombreFuente, s.Clasificacion,
+       f.Rating, f.PuntajeSatisfaccion, f.TipoRegistroOrigen
+FROM Fact_Opiniones f
+JOIN Dim_Cliente c ON c.IdCliente = f.IdCliente
+JOIN Dim_Producto p ON p.IdProducto = f.IdProducto
+JOIN Dim_Fecha d ON d.IdFecha = f.IdFecha
+JOIN Dim_Fuente fu ON fu.IdFuente = f.IdFuente
+JOIN Dim_Sentimiento s ON s.IdSentimiento = f.IdSentimiento
+ORDER BY f.IdFactOpinion;
+GO

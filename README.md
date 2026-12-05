@@ -4,7 +4,7 @@ Carga de las dimensiones de `DW_Opiniones` desde la base transaccional `analisis
 
 ## Qué hace
 
-Carga las cinco dimensiones: `Dim_Cliente`, `Dim_Producto`, `Dim_Fecha`, `Dim_Fuente` y `Dim_Sentimiento`. Cada una se carga en su propia transacción y solo se insertan los registros que no existen todavía, por lo que se puede ejecutar varias veces sin duplicar datos. `Dim_Cliente` y `Dim_Producto` también actualizan los datos que cambien en el origen.
+Carga las cinco dimensiones: `Dim_Cliente`, `Dim_Producto`, `Dim_Fecha`, `Dim_Fuente` y `Dim_Sentimiento` y carga Fact_Opiniones solo con los registros nuevos. Cada una se carga en su propia transacción y solo se insertan los registros que no existen todavía, por lo que se puede ejecutar varias veces sin duplicar datos. `Dim_Cliente` y `Dim_Producto` también actualizan los datos que cambien en el origen.
 
 ## Requisitos
 
@@ -30,6 +30,8 @@ python main.py
 ```
 
 Al terminar se muestra un resumen con los registros insertados, actualizados y el total de cada dimensión. El detalle queda en `logs/carga_dimensiones.log`.
+
+El archivo `logs/carga_dw.log` se crea o se agrega en cada ejecución. Registra el inicio y el fin de la carga de dimensiones y de facts, el resultado de cada tabla (insertados, actualizados, rechazados, total y tiempo) y los errores con su traza.
 
 ## Verificación
 
