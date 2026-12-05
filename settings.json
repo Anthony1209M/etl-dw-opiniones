@@ -1,0 +1,17 @@
+{
+  "database": {
+    "server": "localhost",
+    "driver": "ODBC Driver 17 for SQL Server",
+    "user": "${DB_USER}",
+    "password": "${DB_PASSWORD}"
+  },
+  "source_database": "analisis_opiniones",
+  "target_database": "DW_Opiniones",
+  "dimensions": [
+    "Dim_Fecha",
+    "Dim_Fuente",
+    "Dim_Sentimiento",
+    "Dim_Cliente",
+    "Dim_Producto"
+  ]
+}
